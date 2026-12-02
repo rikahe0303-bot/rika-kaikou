@@ -1,0 +1,26 @@
+# Personal recordings, generated voices, local paths, and test runs stay on this Mac.
+/projects
+/projects.*/
+/.checks/
+/runtime.json
+/desktop-service.log
+/上游Skill备份/
+*备份*
+*玻璃改版前*
+*盲听接入前*
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+venv/
+.env
+.env.*
+*.log
+*.wav
+*.mp3
+*.m4a
+*.npy
+*.safetensors
+*.gguf
+*.app/
+skill/tools/audition/screenshot_*.png

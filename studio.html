@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>制作工作台 · 我的开口</title><link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script></head><body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<header><a class="brand" href="/">◉ 我的开口</a><span>声音制作工作台</span><a href="/">返回首页 ↗</a></header>
+<main><section id="welcome"><p class="eyebrow">从这里，开始你的声音作品</p><h1>每一步，<br>都听见真实的你。</h1><p class="intro">先录下自己的声音，再挑选讲法、配上文稿，最后完成一条旁白。</p>
+<div class="setup-grid"><form id="createForm" class="glass"><span class="tag">新建声音项目</span><label for="projectName">给这次制作起个名字</label><input id="projectName" name="name" maxlength="60" placeholder="例如：我的第一条旁白" required autocomplete="off"><p>录音会自动保存在本机项目里，稍后回来可以继续。</p><button type="submit" id="createButton">创建项目，开始录音 ↗</button><p class="error" id="createError" role="alert"></p></form>
+<aside class="guide glass"><span class="tag">第一次使用</span><h2>不用一次学会所有步骤。</h2><ol><li>准备一个安静的房间和麦克风</li><li>先录 5 秒房间声，再照提示读</li><li>每条录完检查，合格后继续</li></ol><p>完整流程约需 20 分钟录音准备。声音情绪来自你的真实讲法。</p></aside></div>
+<div class="recent-head"><h2>继续之前的项目</h2><button class="quiet" id="refreshProjects" type="button">刷新</button></div><div id="projects" aria-live="polite">正在读取项目…</div></section>
+<section id="workspace" hidden><div class="project-head"><div><p class="eyebrow">我的声音项目</p><h1 id="projectTitle"></h1></div><button id="switchProject" type="button" class="quiet">切换项目</button></div>
+<nav class="steps" aria-label="声音制作步骤" id="stepNav"></nav>
+<div class="content-head"><div><p class="eyebrow" id="stepIndex"></p><h2 id="stepTitle"></h2><p id="stepIntro"></p></div><span class="pill" id="stepStatus"></span></div>
+<div id="recordPanel"><div class="instruction glass"><div class="instruction-icon" aria-hidden="true">◉</div><div><strong>先让房间安静下来，再让声音开口。</strong><span>开启麦克风，录 5 秒房间声。通过检查后，再一条条录参考。</span></div><span class="local-badge">仅保存在本机</span></div><div class="recorder-shell"><div id="recorderLoading" role="status">正在开启录音工具…</div><iframe id="recorder" title="参考录音制作工具" allow="microphone" hidden></iframe></div><div class="record-footer glass"><div><strong id="progress">录音进度：等待检查</strong><p id="quality">录完后点击检查，确认音量和朗读内容。</p></div><div class="record-footer-actions"><button id="checkRecordings" type="button">检查录音进度</button><button id="goToAudition" type="button">录好了，去盲听 ↗</button></div></div><p id="checkError" role="alert" class="error"></p></div>
+
+<div id="auditionPanel" hidden>
+ <div class="instruction glass"><div class="instruction-icon" aria-hidden="true">◈</div><div><strong>先藏起名字，再听出自己。</strong><span>同一篇新稿 · 统一音量 · 打乱顺序 · 你来选择</span></div><span class="local-badge">本机生成与保存</span></div>
+ <div id="auditionPrep" class="audition-prep">
+  <section class="glass audition-inputs"><span class="tag">01 / 检查参考</span><h3>让每一版，都有好起点。</h3><p id="roomReadiness">正在检查房间声…</p><p>至少准备两种讲法，每种有一条无爆音、文字核对通过的录音即可；英文组不参与这一轮。</p><div id="referenceReadiness" aria-live="polite"></div><button type="button" class="quiet" id="refreshAudition">重新检查录音</button></section>
+  <form id="auditionForm" class="glass"><span class="tag">02 / 准备试听稿</span><label for="auditionText">换一段你没录过的话</label><textarea id="auditionText" minlength="40" maxlength="180" required rows="5">今天我们先试着讲清楚一件小事，不用刻意模仿任何人的语气。把心里想说的话慢慢说出来，再听听哪一种讲法更像你自己。</textarea><p>40–180 字中文。每种参考读同一段话；试听稿用来比较声音，不是正式作品。</p><label class="check-label"><input type="checkbox" id="freshAuditionText" required>我确认没有录过这段试听稿</label><button id="startAudition" type="submit" disabled>生成盲听候选 ↗</button><p class="generation-note">本机生成可能需要几分钟。首次使用可能下载模型，已有模型会复用；只使用当前项目的录音。</p></form>
+ </div>
+ <section id="auditionTask" class="glass audition-task" hidden aria-live="polite"><span class="tag">候选准备中</span><h3 id="auditionMessage"></h3><progress id="auditionProgress" max="1" value="0" aria-label="候选生成进度"></progress><p>可以离开本页面，任务仍会在本机继续。电脑需保持运行。</p></section>
+ <p id="auditionError" class="error" role="alert"></p>
+ <div id="auditionReady" hidden><div class="audition-toolbar"><p id="auditionReadyNote">请逐个听完，再选择最像你的那一版。</p><button id="newAudition" type="button" class="quiet">换稿重新生成</button></div><div id="auditionPlayerLoading" role="status"></div><iframe id="auditionPlayer" title="盲听候选、打分与选择" hidden></iframe><section id="auditionSelection" class="glass audition-selection" hidden><span class="tag">你的声音，已选定</span><h3 id="auditionChoice"></h3><p id="auditionChoiceNote"></p></section></div>
+</div>
+
+<div id="productionPanel" hidden></div>
+<div id="futurePanel" hidden><h3 id="futureTitle"></h3><p id="futureText"></p><button id="backToRecording" type="button">返回录音步骤</button></div>
+<div id="stepGate" class="glass step-gate"><div><span class="tag">完成这一步，再往前走</span><strong id="gateTitle">检查通过后进入下一步</strong><p id="gateNote"></p><ul id="gateIssues" role="alert"></ul></div><div class="gate-actions"><button id="previousStep" type="button" class="quiet">上一步</button><button id="nextStep" type="button">检查并进入下一步 ↗</button></div></div>
+</section></main><footer>我的开口 · 本地制作，逐步完成</footer>
+</body></html>
